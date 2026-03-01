@@ -1,0 +1,46 @@
+Window size: two properties are used to determine the size of Window
+1.   window.innerHeight:    inner height of the browser window(in pixels)
+2.   window.innerWidth:     inner Width of the browser window(in pixels)
+
+window.open():  open a new window
+ex: window.open("http://www.goggle.com")
+window.close(): close the current window
+
+Window Screen:
+The window.screen object can be written without the window prefix.
+properties:
+
+1.  screen.width:  return full screen width
+2.  screen.height: return full screen height
+3.  screen.availWidth: return full screen width-interface features(windows taskbar)
+3.  screen.availHeight: return full screen height-interface features(windows taskbar)
+
+window Location:
+window.location object can be written without the window prefix.
+
+window.location.href    :   return href(url) of the current page
+window.location.hostname:   return domain name  of the web host 
+window.location.pathname:   return path and file name of the current page
+window.location.protocol:   return web protocol (http: or https:)
+
+window History:
+window.history object can be written without the window prefix.
+
+history.back():same as clicking back in the browser
+history.forward():same as clicking forward in the browser
+
+Window Navigator:
+window.navigator object can be written without the window prefix.
+
+navigator.cookieEnabled
+navigator.appCodeName
+navigator.platform
+
+if(window.confirm("Are you sure to delete the item")){
+    .....
+    write your delete logic here
+
+}
+ex:if(window.confirm("Are you sure to delete the item")){
+    console.log("you delete logic")
+}

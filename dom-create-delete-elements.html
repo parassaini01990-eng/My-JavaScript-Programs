@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+    <style>
+        * {
+            margin: 0;
+        }
+
+        .main {
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .center {
+            width: 80%;
+            height: 100%;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .first,
+        .second {
+            width: 100%;
+
+        }
+
+        .second {
+            height: 90%;
+            overflow: auto;
+        }
+
+        .second p {
+            background-color: navy;
+            color: white;
+            margin-bottom: 10px;
+            padding: 10px;
+        }
+
+        .second::-webkit-scrollbar {
+            display: none;
+        }
+
+        .first {
+            height: 7%;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .first button {
+            background-color: navy;
+            color: white;
+            width: 33%;
+            border: none;
+
+        }
+
+        .material-symbols-outlined {
+            float: right;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <div class="center">
+            <div class="first">
+                <button onclick="create()">Create</button>
+                <button onclick="deleteFirst()">Delete First</button>
+                <button onclick="deleteAll()">Delete All</button>
+            </div>
+            <div class="second">
+
+
+            </div>
+        </div>
+    </div>
+    <script>
+        var center = document.querySelector(".center")
+        var second = document.querySelector(".second")
+        var count = 1
+        function create() {
+            var p = document.createElement("p")
+            p.innerHTML = `This is Paragraph p${count}<span class="material-symbols-outlined" onclick= "deleteItem('p${count}')">
+delete
+</span>`
+            p.id = `p${count}`
+            count++
+            second.appendChild(p)
+        }
+        function deleteItem(id) {
+            second.removeChild(document.getElementById(id))
+        }
+        function deleteFirst() {
+            if (second.childNodes.length > 1)
+                second.removeChild(second.childNodes[1])
+        }
+        function deleteAll() {
+            center.removeChild(second)
+            second = document.createElement("div")
+            second.classList.add("second")
+            center.appendChild(second)
+        }
+    </script>
+</body>
+
+</html>

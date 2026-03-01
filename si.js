@@ -1,0 +1,12 @@
+var p = Number(prompt("enter the principal"))
+var r = Number(prompt("enter the rate"))
+var t = Number(prompt("enter the time"))
+var si = p * r * t / 100
+var total = p + si
+var emi = total / (t * 12)
+document.writeln(`Principal Amount P (Rs.)=${p}<br>
+rate R (%)=${r}<br>
+time T (yrs)=${t}<br>
+Simple Interest SI (Rs)=${si}<br>
+Interest Amount A (Rs)=${total}<br 
+EMI Amount(Rs.)=${emi}`)

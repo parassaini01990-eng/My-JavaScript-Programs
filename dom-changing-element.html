@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+
+        }
+
+        .main {
+            width: 100vw;
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .center {
+            width: 70%;
+            height: 70%;
+            background-color: chocolate;
+        }
+
+        .center button {
+            background-color: blue;
+            color: white;
+            width: 100%;
+            padding: 20px;
+            border: none;
+            margin-bottom: 10px;
+        }
+
+        .center p {
+            color: white;
+            padding: 20px;
+            font-size: 26px;
+            text-align: justify;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <div class="center">
+            <button id="btn" onclick="fun()">change</button>
+            <p id="para">Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+                Fuga ipsam rerum est commodi! Ducimus reprehenderit odit dolorum quod aperiam velit ab unde eius tempora
+                accusantium, quasi consequatur officiis rerum nulla dolores dignissimos.
+                Sed fuga repudiandae aliquid quasi perspiciatis animi delectus itaque fugit dolorum commodi eum ea qui
+                in, porro sequi, magnam iste officiis unde sint laborum et quae illo dolorem.
+                Repellat nisi, consectetur architecto corrupti laudantium, mollitia voluptatum, quasi adipisci
+                voluptates cupiditate doloremque ea praesentium? Vitae reiciendis assumenda ex animi repellendus nulla
+                fugit, ipsa consequatur, dicta recusandae velit vel doloremque at quia quos ullam in sint provident,
+                iure quibusdam culpa.</p>
+        </div>
+    </div>
+    </div>
+    <script>
+        var text1 = "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Fuga ipsam rerum est commodi! Ducimus reprehenderit odit dolorum quod aperiam velit ab unde eius tempora accusantium, quasi consequatur officiis rerum nulla dolores dignissimos. Sed fuga repudiandae aliquid quasi perspiciatis animi delectus itaque fugit dolorum commodi eum ea qui in, porro sequi, magnam iste officiis unde sint laborum et quae illo dolorem. Repellat nisi, consectetur architecto corrupti laudantium, mollitia voluptatum, quasi adipisci voluptates cupiditate doloremque ea praesentium? Vitae reiciendis assumenda ex animi repellendus nulla fugit, ipsa consequatur, dicta recusandae velit vel doloremque at quia quos ullam in sint provident, iure quibusdam culpa.</p>"
+
+        var text2 = "Sed fuga repudiandae aliquid quasi perspiciatis animi delectus itaque fugit dolorum commodi eum ea qui in, porro sequi, magnam iste officiis unde sint laborum et quae illo dolorem."
+        var btn = document.getElementById("btn")
+        var para = document.getElementById("para")
+        var center = document.querySelector(".center")
+        var color = ["navy", "red", "green", "orange", "blue", "black", "dimgray"]
+        function fun() {
+            if (btn.innerHTML === "change") {
+                btn.innerHTML = "reset"
+                para.innerHTML = text2
+            }
+            else {
+                btn.innerHTML = "reset"
+                para.innerHTML = text1
+            }
+        } var index = 0
+        setInterval(() => {
+            center.style.backgroundColor = color[index]
+            if (index < color.length - 1) {
+                index++
+            }
+            else {
+                index = 0
+            }
+        }, 2000)
+
+    </script>
+
+</body>
+
+</html>
